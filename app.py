@@ -242,16 +242,10 @@ def ml_routes():
         if not src or not dst:
             return jsonify({"error": "Source and destination required"}), 400
 
-        crime_res = requests.get(
-            "http://127.0.0.1:5000/api/crimes",
-            timeout=5
-        ).json()
-
-        # handle wrapped response
-        if isinstance(crime_res, dict) and "data" in crime_res:
-            crimes = crime_res["data"]
-        else:
-            crimes = crime_res
+        from models.db import get_db
+        db = get_db()
+        crimes = [dict(c) for c in db.execute("SELECT * FROM crimes").fetchall()]
+        db.close()
 
         s_lat, s_lon = geocode(src)
         d_lat, d_lon = geocode(dst)
