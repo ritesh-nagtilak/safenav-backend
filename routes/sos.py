@@ -1,3 +1,4 @@
+import os
 from flask import Blueprint, request, jsonify
 from models.db import get_db
 from datetime import datetime
@@ -10,7 +11,7 @@ sos_bp = Blueprint("sos", __name__)
 # To get a bot token, message @BotFather on Telegram.
 # To get your chat ID, message @userinfobot on Telegram.
 # The Telegram Bot Token must remain configured here.
-TELEGRAM_BOT_TOKEN = "8374280575:AAH524TEhR6TfmBnLbmQDOLg4FGvXm7sboo"
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 
 def send_telegram_alert(message: str, dynamic_chat_ids: list = None):
     if not TELEGRAM_BOT_TOKEN or TELEGRAM_BOT_TOKEN == "YOUR_BOT_TOKEN_HERE":

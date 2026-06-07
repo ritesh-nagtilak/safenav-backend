@@ -3,3 +3,5 @@ flask-cors
 scikit-learn
 numpy
 requests
+python-dotenv
+gunicorn
